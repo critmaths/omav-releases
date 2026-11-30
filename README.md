@@ -146,7 +146,7 @@ flutter test
 ## 🤝 Community, Support & Links
 - **Download Latest Installer**: [GitHub Releases](https://github.com/critmaths/avprog/releases)
 - **Submit Bug Reports & Ideas**: [GitHub Issues](https://github.com/critmaths/avprog/issues)
-- **Official Website & Docs**: [omavsecurity.wordpress.com](https://critmaths.github.io/omav-releases/)
+- **Official Website & Docs**: [OmAV Official Site](https://critmaths.github.io/omav-releases/)
 - **Support Independent Development**: [Patreon](https://patreon.com/omav)
 
 ---
