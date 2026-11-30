@@ -3,10 +3,10 @@
     "version":  "0.9.0",
     "name":  "OmAV Community Beta v0.9.0",
     "prerelease":  true,
-    "published_at":  "2026-11-27T21:00:55Z",
+    "published_at":  "2026-11-30T17:42:00Z",
     "file_name":  "OmAV-Setup-v0.9.0-beta.exe",
-    "file_size_bytes":  15926541,
-    "sha256":  "52b52a9b40209a38be5827b1943523f1b32f2abc2097f5f7e6d1ac3a7ada18c7",
+    "file_size_bytes":  16886344,
+    "sha256":  "4053254fba0b17e833b6ead8d48f3c4db0ee3968ba840b18636bcb5bc290cb2a",
     "installer_url":  "https://github.com/critmaths/omav-releases/releases/download/v0.9.0-beta/OmAV-Setup-v0.9.0-beta.exe",
-    "body":  "• 6-Layer Elite Active Defense Matrix (WinVerifyTrust, YARA, Ransomware Canaries, LOLBin \u0026 AMSI Sentinel, Abuse.ch Threat Feed)\n• 32-City Multi-Peer WireGuard VPN Server Directory\n• Cryptographic SHA-256 Auto-Update Verification\n\nSHA-256: 52b52a9b40209a38be5827b1943523f1b32f2abc2097f5f7e6d1ac3a7ada18c7"
+    "body":  "• Microsoft Public Trust Authenticode Signed Release (omav_security_suite.exe & Installer)\n• 6-Layer Elite Active Defense Matrix (WinVerifyTrust, YARA, Ransomware Canaries, LOLBin & AMSI Sentinel, Abuse.ch Threat Feed)\n• 32-City Multi-Peer WireGuard VPN Server Directory with Hardened Handshake Verification\n• Cryptographic SHA-256 Auto-Update Verification\n\nSHA-256: 4053254fba0b17e833b6ead8d48f3c4db0ee3968ba840b18636bcb5bc290cb2a"
 }
