@@ -1,0 +1,489 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmAV Antivirus - User & Administrator Guide</title>
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-hover: #2dd4bf;
+      --accent-glow: rgba(20, 184, 166, 0.25);
+      --border: #334155;
+      --sidebar-width: 290px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.65;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-secondary);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(20, 184, 166, 0.2);
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-badge {
+      font-size: 0.7rem;
+      background: var(--accent-glow);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--accent);
+      font-weight: bold;
+    }
+
+    .search-box {
+      margin-bottom: 20px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .toc-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-list a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: all 0.2s;
+      display: block;
+    }
+
+    .toc-list a:hover {
+      color: var(--accent-hover);
+      background: rgba(20, 184, 166, 0.1);
+    }
+
+    /* Main Content Area */
+    .content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      padding: 48px 56px;
+      max-width: 960px;
+    }
+
+    header {
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .header-desc {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-top: 48px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+      scroll-margin-top: 24px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin-top: 24px;
+      margin-bottom: 10px;
+      color: #e2e8f0;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: #cbd5e1;
+    }
+
+    ul, ol {
+      margin-bottom: 20px;
+      padding-left: 24px;
+      color: #cbd5e1;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      background: rgba(15, 23, 42, 0.8);
+      color: #38bdf8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+
+    .card.alert {
+      border-left: 4px solid var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    .badge-pro {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .badge-free {
+      background: rgba(20, 184, 166, 0.2);
+      color: #2dd4bf;
+      border: 1px solid rgba(20, 184, 166, 0.4);
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        position: relative;
+        height: auto;
+      }
+      .content {
+        margin-left: 0;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar Table of Contents -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">🛡️</div>
+      <div>
+        <div class="brand-title">OmAV Security</div>
+        <span class="brand-badge">v0.9.0-beta</span>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="docSearch" placeholder="Search documentation..." onkeyup="filterDocs()">
+    </div>
+
+    <div class="toc-title">Table of Contents</div>
+    <ul class="toc-list" id="tocList">
+      <li><a href="#overview">1. Overview & Architecture</a></li>
+      <li><a href="#requirements">2. System Requirements</a></li>
+      <li><a href="#installation">3. Installation Walkthrough</a></li>
+      <li><a href="#first-steps">4. First-Time Setup Scan</a></li>
+      <li><a href="#dashboard">5. Protection Dashboard</a></li>
+      <li><a href="#real-time">6. Real-Time Protection & Active Defense</a></li>
+      <li><a href="#scanner">7. Scanning Modes</a></li>
+      <li><a href="#quarantine">8. Quarantine Management</a></li>
+      <li><a href="#firewall">9. Firewall & Network Sentry</a></li>
+      <li><a href="#tools">10. Tools & Registry Rollback</a></li>
+      <li><a href="#vault">11. Password Vault</a></li>
+      <li><a href="#tray">12. System Tray & 24/7 Shield</a></li>
+      <li><a href="#licensing">13. Licensing & Activation</a></li>
+      <li><a href="#updates">14. Automatic Updates</a></li>
+      <li><a href="#logs">15. Event Logs & Telemetry</a></li>
+      <li><a href="#faq">16. FAQ & Troubleshooting</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content Container -->
+  <main class="content">
+    <header>
+      <h1>OmAV Antivirus & Endpoint Defense</h1>
+      <p class="header-desc">The complete user and administrator handbook for protecting Windows machines with lightweight native speed.</p>
+    </header>
+
+    <section id="overview">
+      <h2>1. Overview & Architecture</h2>
+      <p>OmAV combines a high-speed native <strong>native 64-bit scanning core</strong> with a modern, GPU-accelerated desktop interface. It is engineered to detect zero-day drops and known malware variants with zero user friction.</p>
+      <div class="card alert">
+        <strong>⚡ Performance Highlight:</strong> OmAV operates in sub-millisecond inspection cycles and uses less than <strong>120 MB of RAM</strong> during active background monitoring.
+      </div>
+    </section>
+
+    <section id="requirements">
+      <h2>2. System Requirements</h2>
+      <ul>
+        <li><strong>Supported OS:</strong> Windows 10 & 11 (64-bit).</li>
+        <li><strong>Memory:</strong> 2 GB RAM minimum (4 GB recommended).</li>
+        <li><strong>Storage:</strong> 100 MB available disk space.</li>
+        <li><strong>Coexistence:</strong> Compatible alongside Microsoft Defender.</li>
+      </ul>
+    </section>
+
+    <section id="installation">
+      <h2>3. Installation Walkthrough</h2>
+      <ol>
+        <li>Download <code>OmAV-Setup-v0.9.0-beta.exe</code> from the official release page.</li>
+        <li>Run the setup wizard. If prompted by Windows SmartScreen, click <em>"More info"</em> and then <em>"Run anyway"</em>.</li>
+        <li>Select the destination directory (default: <code>C:\Program Files\OmAV</code>).</li>
+        <li>Enable desktop and start menu shortcuts as desired, then click <strong>Install</strong>.</li>
+      </ol>
+    </section>
+
+    <section id="first-steps">
+      <h2>4. First-Time Setup Scan</h2>
+      <p>Upon initial launch, OmAV greets you with a recommended baseline inspection. Running this baseline scan establishes a clean benchmark across common attack surfaces: Downloads, Desktop, Temp files, and Windows Startup registry entries.</p>
+    </section>
+
+    <section id="dashboard">
+      <h2>5. Protection Dashboard</h2>
+      <p>The <strong>Overview</strong> view provides real-time security telemetry:</p>
+      <ul>
+        <li><strong>Health Status:</strong> Live green indicator confirms active endpoint shields.</li>
+        <li><strong>Threat Alerts:</strong> Prominent banner notifies you immediately when malicious behavior is quarantined.</li>
+        <li><strong>Metrics:</strong> Live file scan counters and quarantine inventory.</li>
+      </ul>
+    </section>
+
+    <section id="real-time">
+      <h2>6. Real-Time Protection & 6-Layer Active Defense</h2>
+      <p>The native file system monitor watches for newly downloaded, modified, or executed files. When a suspect file is detected, OmAV immediately blocks execution, isolates the threat, and records cryptographic hashes to audit logs in under 2 milliseconds.</p>
+      <h3>6-Layer Defense Matrix</h3>
+      <ul>
+        <li><strong>WinVerifyTrust Authenticode:</strong> Cryptographic verification of genuine publisher X.509 certificates.</li>
+        <li><strong>YARA v4.5 Rules:</strong> Heuristics targeting Cobalt Strike beacons, AsyncRAT, droppers, and packers.</li>
+        <li><strong>Ransomware Canaries & Entropy Guard:</strong> Automatic tripwire decoys and detection of high-entropy mass file encryption.</li>
+        <li><strong>LOLBin & AMSI De-Obfuscator:</strong> Intercepts Living-Off-The-Land binaries (certutil, powershell, mshta).</li>
+        <li><strong>EMBER PE Machine Learning:</strong> Structural AI model evaluating PE section anomalies to catch zero-day threats.</li>
+        <li><strong>ClamAV CVD & Threat Feeds:</strong> Ingests open ClamAV hash databases and daily MalwareBazaar / ThreatFox indicators.</li>
+        <li><strong>CIRCL / NIST NSRL Whitelist:</strong> Eliminates false positives by verifying known-good Windows and game binaries.</li>
+      </ul>
+    </section>
+
+    <section id="scanner">
+      <h2>7. Scanning Modes</h2>
+      <h3>Quick Diagnostic Scan</h3>
+      <p>High-speed pass of high-risk entry points (Downloads, Desktop, Temp, Autoruns). Runs in 30–90 seconds.</p>
+
+      <h3>Full System Scan</h3>
+      <p>Comprehensive traversal across all OS directories (<code>C:\Windows</code>, <code>C:\Program Files</code>, User profiles).</p>
+
+      <h3>Custom Folder & Drag-and-Drop</h3>
+      <p>Drag any directory directly into the Scanner window or click <strong>Scan Folder</strong> to inspect targeted files.</p>
+    </section>
+
+    <section id="quarantine">
+      <h2>8. Quarantine Management</h2>
+      <p>Suspected threats are encrypted and moved to an isolated quarantine sandbox where they cannot harm your system. From the <strong>Quarantine</strong> tab, you can:</p>
+      <ul>
+        <li><strong>Restore:</strong> Safely return false positives to their original path.</li>
+        <li><strong>Delete:</strong> Permanently erase the selected threat.</li>
+        <li><strong>Clear All:</strong> Securely shred all isolated files from disk.</li>
+      </ul>
+    </section>
+
+    <section id="firewall">
+      <h2>9. Firewall & Network Sentry</h2>
+      <p>OmAV Network Sentry monitors active TCP/UDP process sockets across your system in real time, exposing outbound remote IPs, endpoints, and listening ports.</p>
+      <ul>
+        <li><strong>1-Click Windows Firewall Blocker:</strong> Instantly register outbound block rules in Windows Advanced Firewall to isolate rogue executables.</li>
+        <li><strong>Exceptions & Blocklist:</strong> Define custom Allow-lists for trusted software and games, or Black-lists to block unwanted domains and IPs.</li>
+        <li><strong>Category Filters & Favorites:</strong> Group processes by Games, Browsers, Dev Tools, or custom categories, and star priority apps.</li>
+        <li><strong>Configurable Refresh Rate:</strong> Switch auto-refresh frequency between 1s, 5s, 10s, or pause for manual inspection.</li>
+      </ul>
+    </section>
+
+    <section id="tools">
+      <h2>10. Tools & Registry Rollback <span class="badge badge-pro">PRO</span></h2>
+      <p>OmAV Complete includes advanced system health utilities:</p>
+      <ul>
+        <li><strong>System Drive Optimizer:</strong> Safely purges temporary installer leftovers, cache debris, and crash dumps.</li>
+        <li><strong>Registry Snapshot Rollback:</strong> Captures snapshots of startup registry keys. If an unauthorized app alters system settings, 1-click restore reverts changes.</li>
+        <li><strong>Task Coordinator:</strong> Automatically prevents disk thrashing by coordinating scans and disk cleanups.</li>
+      </ul>
+    </section>
+
+    <section id="vault">
+      <h2>11. Password Vault <span class="badge badge-pro">PRO</span></h2>
+      <p>Store sensitive passwords, API keys, credit cards, and identities locally with zero-knowledge authenticated encryption: <strong>AES-256-GCM (AEAD)</strong> with a 96-bit OS-CSPRNG nonce, 128-bit authentication tag, <strong>600,000-iteration PBKDF2-HMAC-SHA256</strong> key derivation with a per-vault 128-bit CSPRNG salt, and automatic RAM key zeroization on close.</p>
+    </section>
+
+    <section id="tray">
+      <h2>12. System Tray & 24/7 Shield</h2>
+      <p>OmAV runs silently in the Windows notification area near your clock:</p>
+      <ul>
+        <li><strong>Close to System Tray (Default ON):</strong> Clicking the <strong>X</strong> button hides the interface while real-time shields stay active.</li>
+        <li><strong>Right-Click Menu:</strong>
+          <ul>
+            <li><strong>Open OmAV:</strong> Restores the window.</li>
+            <li><strong>Scan Now:</strong> Starts an immediate diagnostic scan.</li>
+            <li><strong>Optimize System:</strong> Opens System Tools.</li>
+            <li><strong>Settings:</strong> Opens configuration.</li>
+            <li><strong>Help & Documentation:</strong> Opens this guide.</li>
+            <li><strong>Exit OmAV:</strong> Safely stops the app when you explicitly choose to exit.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section id="licensing">
+      <h2>13. Licensing & Activation</h2>
+      <p>OmAV is offered in two tiers:</p>
+      <ul>
+        <li><span class="badge badge-free">Free Community</span>: Unlimited manual scanning, real-time protection, quarantine, activity logs.</li>
+        <li><span class="badge badge-pro">PRO Complete</span>: Automated scan scheduling, drive optimizer, registry rollback, and password vault.</li>
+      </ul>
+      <p>Activate anytime by clicking <strong>Upgrade to Pro</strong> and entering your Lemon Squeezy license key.</p>
+    </section>
+
+    <section id="updates">
+      <h2>14. Automatic Updates & Intelligence Feeds</h2>
+      <p>OmAV automatically checks for software releases and hot-reloads incremental signature delta feeds (ClamAV CVD and Abuse.ch) without requiring reboots. In Settings, toggle between Automatic updates and Manual checks with "Update Now".</p>
+    </section>
+
+    <section id="logs">
+      <h2>15. Event Logs & Telemetry</h2>
+      <p>Security operations are continuously written to disk:</p>
+      <ul>
+        <li><code>logs/omav_activity.log</code>: Human-readable timestamped events.</li>
+        <li><code>logs/omav_audit.jsonl</code>: Machine-readable JSON audit stream.</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>16. FAQ & Troubleshooting</h2>
+      <h3>How do I restore an accidental flag?</h3>
+      <p>Go to the <strong>Quarantine</strong> tab, locate the file, and click <strong>Restore</strong>.</p>
+
+      <h3>Can I run OmAV offline?</h3>
+      <p>Yes. Once activated, OmAV verifies licenses locally without requiring continuous internet connectivity.</p>
+    </section>
+
+    <footer>
+      <p>© 2026 OmAV Security Team. Built for Windows with native speed and reliability.</p>
+    </footer>
+  </main>
+
+  <script>
+    function filterDocs() {
+      const query = document.getElementById('docSearch').value.toLowerCase();
+      const sections = document.querySelectorAll('main section');
+      const tocLinks = document.querySelectorAll('#tocList li');
+
+      sections.forEach((sec, idx) => {
+        const text = sec.innerText.toLowerCase();
+        if (text.includes(query)) {
+          sec.style.display = 'block';
+          if (tocLinks[idx]) tocLinks[idx].style.display = 'block';
+        } else {
+          sec.style.display = 'none';
+          if (tocLinks[idx]) tocLinks[idx].style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
