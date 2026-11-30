@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OmAV Antivirus &amp; Anti-Malware Security Suite — Fast, Lightweight Rust Protection for Windows</title>
+  <title>OmAV Antivirus &amp; Anti-Malware Security Suite — Fast, Lightweight Protection for Windows</title>
   <meta name="description" content="OmAV is a next-generation Windows 10 &amp; 11 antivirus and antimalware security suite built in 64-bit Rust. Features real-time malware protection, 32-city WireGuard VPN, zero-knowledge password vault, and zero telemetry harvesting.">
-  <meta name="keywords" content="OmAV, OmAV Antivirus, antivirus antimalware programs, free windows antivirus, antimalware software, windows 11 antivirus, rust antivirus, lightweight antivirus, wireguard vpn antivirus, zero-knowledge password vault, malware protection">
+  <meta name="keywords" content="OmAV, OmAV Antivirus, antivirus antimalware programs, free windows antivirus, antimalware software, windows 11 antivirus, lightweight antivirus, lightweight antivirus, wireguard vpn antivirus, zero-knowledge password vault, malware protection">
   <meta name="author" content="Critical Softworks">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://critmaths.github.io/omav-releases/">
@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="OmAV Security Suite">
   <meta property="og:url" content="https://critmaths.github.io/omav-releases/">
   <meta property="og:title" content="OmAV Antivirus &amp; Anti-Malware Security Suite">
-  <meta property="og:description" content="Ultra-fast, memory-safe Rust antivirus &amp; antimalware for Windows 10 &amp; 11. 6-Layer Active Defense, 32-City WireGuard VPN, and Zero-Knowledge Vault.">
+  <meta property="og:description" content="Ultra-fast, high-speed native antivirus &amp; antimalware for Windows 10 &amp; 11. 6-Layer Active Defense, 32-City WireGuard VPN, and Zero-Knowledge Vault.">
   <meta property="og:image" content="https://critmaths.github.io/omav-releases/assets/og-image.png">
 
   <!-- Twitter / X -->
@@ -42,7 +42,7 @@
         "downloadUrl": "https://github.com/critmaths/omav-releases/releases/download/v0.9.0-beta/OmAV-Setup-v0.9.0-beta.exe",
         "softwareVersion": "0.9.0-beta",
         "fileSize": "16.9MB",
-        "description": "Next-generation Windows antivirus and antimalware security suite powered by a native 64-bit Rust engine, 6-Layer Active Defense Matrix, 32-City WireGuard VPN Shield, and Zero-Knowledge AES-256 Password Vault.",
+        "description": "Next-generation Windows antivirus and antimalware security suite powered by a Native 64-Bit Engine, 6-Layer Active Defense Matrix, 32-City WireGuard VPN Shield, and Zero-Knowledge AES-256 Password Vault.",
         "offers": {
           "@type": "Offer",
           "price": "0.00",
@@ -79,7 +79,7 @@
             "name": "Can OmAV run alongside Microsoft Defender?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. OmAV is designed to seamlessly run alongside Microsoft Defender or as your primary antivirus and antimalware solution. Because OmAV's core engine is written in Rust with an idle RAM footprint under 85 MB, it operates with zero system friction or conflict."
+              "text": "Yes. OmAV is designed to seamlessly run alongside Microsoft Defender or as your primary antivirus and antimalware solution. Because OmAV's core engine is written with a lean native architecture with an idle RAM footprint under 85 MB, it operates with zero system friction or conflict."
             }
           },
           {
@@ -243,10 +243,17 @@
       .nav-bar {
         flex-wrap: wrap;
         padding: 8px 0;
+        gap: 10px;
+      }
+      .nav-bar > * {
+        flex-shrink: 1;
+        white-space: normal;
+        max-width: 100%;
       }
       .nav-links {
+        width: 100%;
         flex-wrap: wrap;
-        gap: 10px;
+        gap: 8px 12px;
       }
       .nav-cta-dock {
         margin-bottom: 0;
@@ -254,6 +261,25 @@
         background: transparent;
         border: none;
         box-shadow: none;
+      }
+    }
+    @media (max-width: 640px) {
+      html, body {
+        overflow-x: clip;
+        max-width: 100%;
+      }
+      .nav-bar {
+        justify-content: space-between;
+      }
+      .nav-links {
+        font-size: 0.78rem;
+        gap: 6px 10px;
+      }
+      .nav-cta-dock {
+        width: 100%;
+      }
+      .nav-cta-dock .btn {
+        width: 100%;
       }
     }
     .btn {
@@ -708,7 +734,7 @@
   <!-- Hero Section -->
   <main class="container">
     <section class="hero">
-      <div class="hero-pill">🛡️ NATIVE 64-BIT RUST ENGINE • WINDOWS 10 &amp; 11</div>
+      <div class="hero-pill">🛡️ Native 64-Bit Engine • WINDOWS 10 &amp; 11</div>
       <h1>OmAV Antivirus &amp; Anti-Malware Security Suite for Windows</h1>
       <p>
         Next-generation endpoint defense with sub-millisecond malware interception, a 6-Layer Active Defense Matrix, 32-City WireGuard VPN Shield, and a Zero-Knowledge AES-256 Password Vault—engineered in memory-safe Rust with 100% local privacy.
@@ -886,7 +912,7 @@
         </div>
         <h2>Purpose-Driven Security Without Corporate Bloat</h2>
         <p>
-          Why we engineered OmAV in lean native Rust, how lightweight software protects our environment, and our promise of sovereign privacy for every human being.
+          Why we engineered OmAV with a lean native architecture, how lightweight software protects our environment, and our promise of sovereign privacy for every human being.
         </p>
       </div>
 
@@ -976,7 +1002,7 @@
           <div class="price-amount">$0 <span>/ forever</span></div>
           <div class="price-equiv">Includes 14-Day Full Pro Trial</div>
           <ul class="price-features">
-            <li>✅ Native Rust Quick &amp; Full Malware Scans</li>
+            <li>✅ Native Quick &amp; Full Malware Scans</li>
             <li>✅ AES-256 Encrypted Quarantine Vault</li>
             <li>✅ Custom Path &amp; SHA-256 Exclusions</li>
             <li>✅ 500 MB WireGuard VPN Trial Quota</li>
@@ -1162,7 +1188,7 @@
           Antivirus &amp; Anti-Malware Questions Answered
         </h2>
         <p style="color: var(--text-secondary); font-size: 1.05rem;">
-          Everything you need to know about OmAV's native Rust detection engine, malware scanning, privacy guarantees, and system compatibility.
+          Everything you need to know about OmAV's native 64-bit detection engine, malware scanning, privacy guarantees, and system compatibility.
         </p>
       </div>
 
@@ -1183,7 +1209,7 @@
             <span>How does OmAV compare to traditional antivirus programs?</span>
           </div>
           <div class="faq-answer">
-            Traditional antivirus programs often consume gigabytes of RAM, slow down startup times, inject intrusive browser popups, and harvest telemetry. OmAV is engineered in pure native Rust with zero garbage collection overhead, maintaining an idle memory footprint under 85 MB, sub-millisecond file scan times, and a strict zero-telemetry privacy architecture.
+            Traditional antivirus programs often consume gigabytes of RAM, slow down startup times, inject intrusive browser popups, and harvest telemetry. OmAV is engineered in pure native 64-bit with zero garbage collection overhead, maintaining an idle memory footprint under 85 MB, sub-millisecond file scan times, and a strict zero-telemetry privacy architecture.
           </div>
         </div>
 
