@@ -1,12 +1,12 @@
 ﻿{
-    "tag_name":  "v0.9.0-beta",
-    "version":  "0.9.0",
-    "name":  "OmAV Community Beta v0.9.0",
-    "prerelease":  true,
-    "published_at":  "2026-11-18T20:40:33Z",
-    "file_name":  "OmAV-Setup-v0.9.0-beta.exe",
-    "file_size_bytes":  16434947,
-    "sha256":  "8a9eb531d6ad8e1e7bd434693f88b14307ab4b8bc115d9b7195e153951b8075d",
-    "installer_url":  "https://github.com/critmaths/omav-releases/releases/download/v0.9.0-beta/OmAV-Setup-v0.9.0-beta.exe",
-    "body":  "• 6-Layer Elite Active Defense Matrix (WinVerifyTrust, YARA, Ransomware Canaries, LOLBin \u0026 AMSI Sentinel, Abuse.ch Threat Feed)\n• 32-City Multi-Peer WireGuard VPN Server Directory\n• Cryptographic SHA-256 Auto-Update Verification\n\nSHA-256: 8a9eb531d6ad8e1e7bd434693f88b14307ab4b8bc115d9b7195e153951b8075d"
+  "tag_name": "v0.9.0-beta",
+  "version": "0.9.0",
+  "name": "OmAV Community Beta v0.9.0",
+  "prerelease": true,
+  "published_at": "2026-11-30T19:16:17Z",
+  "file_name": "OmAV-Setup-v0.9.0-beta.exe",
+  "file_size_bytes": 16393168,
+  "sha256": "881867fd88422e36247d608435081c48cbd6d30936c188a1b385e3d69374eca3",
+  "installer_url": "https://github.com/critmaths/omav-releases/releases/download/v0.9.0-beta/OmAV-Setup-v0.9.0-beta.exe",
+  "body": "• 6-Layer Elite Active Defense Matrix (ClamAV CVD, Abuse.ch, CIRCL NSRL Whitelist, EMBER ML PE Classifier)\n• 32-City Multi-Peer WireGuard VPN Network\n• In-App Viral Referral System (Give 30 Days, Get 30 Days)\n• Microsoft Authenticode Public Trust Signed\n\nSHA-256: 881867fd88422e36247d608435081c48cbd6d30936c188a1b385e3d69374eca3"
 }
