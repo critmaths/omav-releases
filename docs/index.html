@@ -3,9 +3,106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OmAV Security Suite — Next-Gen Rust Antivirus, WireGuard VPN &amp; Zero-Knowledge Vault</title>
-  <meta name="description" content="OmAV is a high-performance Windows 10 & 11 security suite powered by a native 64-bit Rust engine, 6-Layer Active Defense Matrix, 32-City WireGuard VPN Shield, and Zero-Knowledge AES-256 Password Vault.">
+  <title>OmAV Antivirus &amp; Anti-Malware Security Suite — Fast, Lightweight Rust Protection for Windows</title>
+  <meta name="description" content="OmAV is a next-generation Windows 10 &amp; 11 antivirus and antimalware security suite built in 64-bit Rust. Features real-time malware protection, 32-city WireGuard VPN, zero-knowledge password vault, and zero telemetry harvesting.">
+  <meta name="keywords" content="OmAV, OmAV Antivirus, antivirus antimalware programs, free windows antivirus, antimalware software, windows 11 antivirus, rust antivirus, lightweight antivirus, wireguard vpn antivirus, zero-knowledge password vault, malware protection">
+  <meta name="author" content="Critical Softworks">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://critmaths.github.io/omav-releases/">
   <link rel="icon" href="favicon.ico">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OmAV Security Suite">
+  <meta property="og:url" content="https://critmaths.github.io/omav-releases/">
+  <meta property="og:title" content="OmAV Antivirus &amp; Anti-Malware Security Suite">
+  <meta property="og:description" content="Ultra-fast, memory-safe Rust antivirus &amp; antimalware for Windows 10 &amp; 11. 6-Layer Active Defense, 32-City WireGuard VPN, and Zero-Knowledge Vault.">
+  <meta property="og:image" content="https://critmaths.github.io/omav-releases/assets/og-image.png">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://critmaths.github.io/omav-releases/">
+  <meta name="twitter:title" content="OmAV Antivirus &amp; Anti-Malware Security Suite">
+  <meta name="twitter:description" content="Sub-millisecond malware interception, 6-Layer Active Defense, WireGuard VPN, and Zero-Knowledge Vault for Windows 10 &amp; 11.">
+  <meta name="twitter:image" content="https://critmaths.github.io/omav-releases/assets/og-image.png">
+
+  <!-- Structured Data: SoftwareApplication & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "OmAV Security Suite",
+        "alternateName": ["OmAV", "OmAV Antivirus", "OmAV Anti-Malware"],
+        "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+        "applicationCategory": "SecurityApplication",
+        "applicationSubCategory": "Antivirus and Anti-Malware Software",
+        "url": "https://critmaths.github.io/omav-releases/",
+        "downloadUrl": "https://github.com/critmaths/omav-releases/releases/download/v0.9.0-beta/OmAV-Setup-v0.9.0-beta.exe",
+        "softwareVersion": "0.9.0-beta",
+        "fileSize": "16.9MB",
+        "description": "Next-generation Windows antivirus and antimalware security suite powered by a native 64-bit Rust engine, 6-Layer Active Defense Matrix, 32-City WireGuard VPN Shield, and Zero-Knowledge AES-256 Password Vault.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.00",
+          "priceCurrency": "USD",
+          "description": "Free 14-day full Pro trial and permanent free core protection"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Critical Softworks",
+          "url": "https://critmaths.github.io/omav-releases/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is OmAV Antivirus?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OmAV is a next-generation Windows 10 and 11 security suite engineered from the ground up in memory-safe Rust. It combines a 6-Layer Active Defense Matrix with an integrated 32-city WireGuard VPN shield and a zero-knowledge AES-256 password vault, providing ultra-low-latency real-time malware interception without bloated telemetry or battery drain."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does OmAV protect against malware, ransomware, and trojans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OmAV employs a 6-layer defense pipeline: 1) Windows minifilter kernel driver interception, 2) ClamAV signature database and Abuse.ch malware hash feeds, 3) heuristic behavioral anomaly detection, 4) NIST NSRL known-good software whitelisting via CIRCL to eliminate false positives, 5) machine-learning static PE analysis for zero-day threats, and 6) AES-256-GCM encrypted quarantine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can OmAV run alongside Microsoft Defender?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. OmAV is designed to seamlessly run alongside Microsoft Defender or as your primary antivirus and antimalware solution. Because OmAV's core engine is written in Rust with an idle RAM footprint under 85 MB, it operates with zero system friction or conflict."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is OmAV free to download?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, the official OmAV Windows installer is free to download and includes an automatic 14-day full Pro trial with access to all 32 WireGuard VPN locations and the zero-knowledge password vault. Affordable personal and enterprise fleet subscriptions are available for ongoing premium features."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does OmAV collect or sell user browsing data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. OmAV adheres to a strict zero-telemetry policy. All malware scanning occurs locally on your machine. Threat feeds are updated unidirectionally, VPN connections maintain zero logs, and password vault keys never leave your device unencrypted."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg-base: #070b14;
@@ -529,6 +626,43 @@
     .footer-links a:hover {
       color: var(--accent-cyan);
     }
+    /* FAQ Section */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .faq-item:hover {
+      border-color: var(--border-accent);
+      background: rgba(15, 23, 42, 0.95);
+    }
+    .faq-question {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .faq-question svg {
+      flex-shrink: 0;
+      color: var(--accent-teal);
+      margin-top: 2px;
+    }
+    .faq-answer {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
   </style>
 </head>
 <body>
@@ -547,6 +681,7 @@
         <a href="#oem-sdk">Embedded SDK</a>
         <a href="#mission">Mission &amp; Impact</a>
         <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
         <a href="account/" title="Zero-Knowledge Customer Portal" style="display:inline-flex; align-items:center; gap:6px; color:#38bdf8; font-weight:700; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35); padding:5px 12px; border-radius:999px;">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span>Account</span>
@@ -568,9 +703,9 @@
   <main class="container">
     <section class="hero">
       <div class="hero-pill">🛡️ NATIVE 64-BIT RUST ENGINE • WINDOWS 10 &amp; 11</div>
-      <h1>Next-Generation Endpoint Protection &amp; Machine Defense</h1>
+      <h1>OmAV Antivirus &amp; Anti-Malware Security Suite for Windows</h1>
       <p>
-        Sub-millisecond malware interception, a 6-Layer Active Defense Matrix, 32-City WireGuard VPN Shield, and a Zero-Knowledge AES-256 Password Vault—engineered in memory-safe Rust with 100% local privacy.
+        Next-generation endpoint defense with sub-millisecond malware interception, a 6-Layer Active Defense Matrix, 32-City WireGuard VPN Shield, and a Zero-Knowledge AES-256 Password Vault—engineered in memory-safe Rust with 100% local privacy.
       </p>
       <div class="hero-actions">
         <a href="https://github.com/critmaths/omav-releases/releases/download/v0.9.0-beta/OmAV-Setup-v0.9.0-beta.exe" class="btn btn-primary">
@@ -1009,6 +1144,81 @@
           <a href="contact/" class="btn btn-outline" style="border-color: rgba(56, 189, 248, 0.5); color: #38bdf8;">
             ✉️ Request Custom Fleet Quote
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions / Search Indexing Matrix -->
+    <section id="faq" style="margin-top: 64px;">
+      <div style="text-align: center; max-width: 760px; margin: 0 auto;">
+        <div class="hero-pill" style="margin-bottom: 12px;">FREQUENTLY ASKED QUESTIONS</div>
+        <h2 style="font-size: 2.1rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 14px;">
+          Antivirus &amp; Anti-Malware Questions Answered
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 1.05rem;">
+          Everything you need to know about OmAV's native Rust detection engine, malware scanning, privacy guarantees, and system compatibility.
+        </p>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <div class="faq-question">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>What is OmAV Antivirus and how does it protect Windows PCs?</span>
+          </div>
+          <div class="faq-answer">
+            OmAV is a next-generation Windows 10 &amp; 11 security suite engineered from the ground up in memory-safe Rust. It provides real-time protection against viruses, trojans, ransomware, spyware, and cryptominers through a 6-Layer Active Defense Matrix, integrated 32-city WireGuard VPN shield, and a local zero-knowledge password vault.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>How does OmAV compare to traditional antivirus programs?</span>
+          </div>
+          <div class="faq-answer">
+            Traditional antivirus programs often consume gigabytes of RAM, slow down startup times, inject intrusive browser popups, and harvest telemetry. OmAV is engineered in pure native Rust with zero garbage collection overhead, maintaining an idle memory footprint under 85 MB, sub-millisecond file scan times, and a strict zero-telemetry privacy architecture.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Can I run OmAV alongside Microsoft Defender?</span>
+          </div>
+          <div class="faq-answer">
+            Yes, OmAV operates seamlessly alongside Microsoft Windows Defender as a complementary multi-layered defense shield, or as your dedicated primary antimalware engine. It uses non-conflicting Windows filesystem minifilter hooks to inspect binaries before execution without tripping system locks.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Is OmAV free to download and use on Windows?</span>
+          </div>
+          <div class="faq-answer">
+            Yes. You can download the official OmAV Windows installer completely free. Every installation immediately includes an unthrottled 14-day full Pro trial with unlimited access to the 32-city WireGuard VPN network, 6-Layer Active Defense, and the encrypted password vault. After the trial, you can continue with permanent core antimalware protection or upgrade to Pro or Enterprise.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>How does the 6-Layer Active Defense Matrix stop zero-day threats?</span>
+          </div>
+          <div class="faq-answer">
+            Beyond standard hash databases, OmAV unpacks 8.5+ million ClamAV open-source signatures, real-time Abuse.ch C2 and threat feeds (MalwareBazaar, ThreatFox, URLhaus), and passes executables through an on-device machine-learning classifier (EMBER PE analysis) and heuristic behavioral monitors to detect zero-day evasion techniques before code executes.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Is OmAV officially signed and trusted on Windows?</span>
+          </div>
+          <div class="faq-answer">
+            Yes. Every OmAV release executable, DLL, and installer is cryptographically signed with an official Microsoft Public Trust code signing certificate via Azure Trusted Signing (<code>CN=Microsoft ID Verified CS AOC CA 04</code>), ensuring immediate Windows Authenticode trust and clean installation.
+          </div>
         </div>
       </div>
     </section>
