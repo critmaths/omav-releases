@@ -667,6 +667,12 @@
 </head>
 <body>
 
+  <!-- Viral Community Referral Welcome Banner -->
+  <div id="referral-banner" style="display:none; background: linear-gradient(90deg, rgba(20, 184, 166, 0.28) 0%, rgba(56, 189, 248, 0.32) 100%); border-bottom: 1px solid rgba(56, 189, 248, 0.45); padding: 12px 24px; text-align: center; font-size: 0.95rem; color: #f8fafc; z-index: 1000; position: relative;">
+    🎁 <strong>Special Community Invite Applied:</strong> You've been invited with referral code <code id="ref-code-display" style="background: rgba(15, 23, 42, 0.9); padding: 3px 9px; border-radius: 6px; color: #38bdf8; font-weight: 800; border: 1px solid rgba(56, 189, 248, 0.45); font-family: monospace;">OMAV-XXXXXX</code>! Download the installer below to claim your <strong>30 Free Days of Pro Defense &amp; WireGuard VPN</strong>.
+    <button onclick="copyRefCode(this)" style="margin-left: 12px; background: rgba(56, 189, 248, 0.25); border: 1px solid rgba(56, 189, 248, 0.6); color: #fff; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600;">Copy Code</button>
+  </div>
+
   <!-- Top Navigation -->
   <header>
     <div class="container nav-bar">
@@ -1265,6 +1271,27 @@
     function copyChecksum(btn) {
       const hash = document.getElementById('sha256-text').textContent.trim();
       navigator.clipboard.writeText(hash).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      });
+    }
+
+    // Referral URL parameter detector (?ref=OMAV-...)
+    const urlParams = new URLSearchParams(window.location.search);
+    const refParam = urlParams.get('ref');
+    if (refParam) {
+      const banner = document.getElementById('referral-banner');
+      const codeSpan = document.getElementById('ref-code-display');
+      if (banner && codeSpan) {
+        codeSpan.textContent = refParam.toUpperCase().trim();
+        banner.style.display = 'block';
+      }
+    }
+
+    function copyRefCode(btn) {
+      const code = document.getElementById('ref-code-display').textContent.trim();
+      navigator.clipboard.writeText(code).then(() => {
         const orig = btn.textContent;
         btn.textContent = 'Copied!';
         setTimeout(() => { btn.textContent = orig; }, 1800);
