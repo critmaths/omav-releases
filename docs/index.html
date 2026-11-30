@@ -26,10 +26,14 @@
     }
     html {
       scroll-behavior: smooth;
+      container-type: scroll-state;
       background-color: var(--bg-base);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.6;
+    }
+    :target {
+      scroll-margin-top: 4.5rem;
     }
     body {
       background:
@@ -54,36 +58,53 @@
       top: 0;
       z-index: 100;
       backdrop-filter: blur(16px);
-      background: rgba(7, 11, 20, 0.82);
+      background: rgba(7, 11, 20, 0.88);
       border-bottom: 1px solid var(--border-subtle);
+      transition: transform 0.22s ease;
+    }
+    @container scroll-state((scrolled: bottom) and (scrollable: top)) {
+      header {
+        transform: translateY(-100%);
+      }
+    }
+    header:focus-within,
+    header:hover {
+      transform: none;
+    }
+    header.is-hidden:not(:focus-within):not(:hover) {
+      transform: translateY(-100%);
     }
     .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 72px;
-      padding: 10px 0;
-      gap: 14px;
-      flex-wrap: wrap;
+      min-height: 48px;
+      padding: 4px 0;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    .nav-bar > * {
+      flex-shrink: 0;
+      white-space: nowrap;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       letter-spacing: -0.3px;
       white-space: nowrap;
     }
     .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
     }
     .brand-badge {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(20, 184, 166, 0.16);
       color: #2dd4bf;
@@ -92,13 +113,51 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
-      font-size: 0.88rem;
+      gap: 14px;
+      font-size: 0.84rem;
       color: var(--text-secondary);
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+    }
+    .nav-links a {
+      white-space: nowrap;
     }
     .nav-links a:hover {
       color: var(--text-primary);
+    }
+    .nav-cta-dock {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: -16px;
+      padding: 4px 10px 10px;
+      background: rgba(7, 11, 20, 0.94);
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid rgba(20, 184, 166, 0.38);
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-shadow: 0 10px 22px rgba(2, 6, 23, 0.55);
+    }
+    .nav-cta-dock .btn {
+      padding: 8px 18px;
+      font-size: 0.86rem;
+    }
+    @media (max-width: 1080px) {
+      .nav-bar {
+        flex-wrap: wrap;
+        padding: 8px 0;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .nav-cta-dock {
+        margin-bottom: 0;
+        padding: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
     }
     .btn {
       display: inline-flex;
@@ -497,9 +556,11 @@
           <span>Contact</span>
         </a>
       </nav>
-      <a href="https://github.com/critmaths/omav-releases/releases/download/v0.9.0-beta/OmAV-Setup-v0.9.0-beta.exe" class="btn btn-primary">
-        ⬇ Download for Windows
-      </a>
+      <div class="nav-cta-dock">
+        <a href="https://github.com/critmaths/omav-releases/releases/download/v0.9.0-beta/OmAV-Setup-v0.9.0-beta.exe" class="btn btn-primary">
+          ⬇ Download for Windows
+        </a>
+      </div>
     </div>
   </header>
 
@@ -998,6 +1059,17 @@
         btn.textContent = 'Copied!';
         setTimeout(() => { btn.textContent = orig; }, 1800);
       });
+    }
+
+    if (!CSS.supports('container-type', 'scroll-state')) {
+      const bar = document.querySelector('header');
+      let lastY = scrollY;
+      addEventListener('scroll', () => {
+        const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+        if (y === lastY) return;
+        bar?.classList.toggle('is-hidden', y > lastY && y > bar.offsetHeight);
+        lastY = y;
+      }, { passive: true });
     }
   </script>
 </body>
