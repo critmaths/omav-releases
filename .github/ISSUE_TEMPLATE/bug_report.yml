@@ -1,0 +1,31 @@
+name: "🐛 Report a Bug or UI Issue"
+description: "Something looks out of place, a button didn't work, or a feature isn't behaving right."
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve OmAV! You don't need any technical or programming knowledge — just tell us what happened in plain English.
+  - type: input
+    id: where
+    attributes:
+      label: "Which part of OmAV were you using?"
+      description: "For example: Security Dashboard, Firewall, VPN Shield, Password Vault, Optimize, Settings, or Website."
+      placeholder: "e.g., VPN Shield / Firewall / Settings"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: "What happened (or looked out of place)?"
+      description: "Tell us what you clicked or saw. You can also paste a screenshot directly into this box with Ctrl+V!"
+      placeholder: "When I clicked..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "OmAV Activity Logs (Optional)"
+      description: "If helpful, click 'Logs' in the bottom-left corner of OmAV and paste any recent lines here."
+      placeholder: "Paste optional log lines here..."

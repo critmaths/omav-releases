@@ -1,0 +1,28 @@
+name: "🛡️ Report a False Positive (Safe App or Game Flagged)"
+description: "OmAV flagged or quarantined a file, game, or tool that you know is safe."
+title: "[False Positive]: "
+labels: ["false-positive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping us keep OmAV's whitelist accurate! Please share the name of the program or file so we can verify and whitelist it.
+  - type: input
+    id: app-name
+    attributes:
+      label: "Program, Game, or File Name"
+      placeholder: "e.g., MyGameLauncher.exe or Steam mod file"
+    validations:
+      required: true
+  - type: input
+    id: hash-or-path
+    attributes:
+      label: "File Path or SHA-256 Hash (if shown in Quarantine / Logs)"
+      description: "You can copy the SHA-256 hash or file path from OmAV's Quarantine Vault or Activity Logs."
+      placeholder: "e.g., C:\\Program Files\\... or SHA-256 hash"
+  - type: textarea
+    id: notes
+    attributes:
+      label: "Where did the file come from?"
+      description: "Link to the official download page or tell us what the software does."
+      placeholder: "Downloaded from official site..."

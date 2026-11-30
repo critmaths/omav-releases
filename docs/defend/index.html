@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help Beat Malware &amp; Hackers — OmAV Community Defense &amp; PC Hardening Guide</title>
+  <meta name="description" content="How anyone can help beat malware, phishing, ransomware, and hackers without needing a degree in programming or cybersecurity — plus step-by-step bug reporting and PC hardening tips." />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #16213a;
+      --border: rgba(45, 212, 191, 0.25);
+      --border-soft: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --dim: #94a3b8;
+      --teal: #2dd4bf;
+      --teal-dark: #0d9488;
+      --blue: #38bdf8;
+      --amber: #fbbf24;
+      --radius: 18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 460px at 50% -10%, rgba(20, 184, 166, 0.16), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100dvh;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 92vw); margin-inline: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.86);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      padding: 0.85rem 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--teal); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      color: #041019;
+      box-shadow: 0 8px 26px rgba(45, 212, 191, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 32px rgba(45, 212, 191, 0.35); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* Hero Letter */
+    .hero {
+      padding: clamp(2.5rem, 5vw, 4.5rem) 0 2rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid var(--border);
+      color: var(--teal);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      margin: 0 0 1.25rem;
+      font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .accent {
+      background: linear-gradient(90deg, var(--teal), var(--blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .letter-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(16, 33, 58, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.4);
+      margin-bottom: 2.5rem;
+    }
+    .letter-card p {
+      margin: 0 0 1.15rem;
+      font-size: clamp(1rem, 0.95rem + 0.25vw, 1.14rem);
+      color: var(--muted);
+    }
+    .letter-card p strong { color: var(--text); }
+    .letter-highlight {
+      background: rgba(45, 212, 191, 0.09);
+      border-left: 4px solid var(--teal);
+      padding: 1rem 1.25rem;
+      border-radius: 0 12px 12px 0;
+      margin: 1.35rem 0;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .section {
+      padding: clamp(2rem, 4vw, 3.25rem) 0;
+    }
+    .section-title {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.1rem);
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      margin: 0 0 1.75rem;
+      color: var(--dim);
+      max-width: 68ch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card p {
+      margin: 0 0 1rem;
+      color: var(--dim);
+      font-size: 0.94rem;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(45, 212, 191, 0.16);
+      border: 1px solid var(--border);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .checklist li {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+    }
+    .checklist strong {
+      color: var(--teal);
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 1.02rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 2rem 0;
+      margin-top: 2rem;
+      color: var(--dim);
+      font-size: 0.9rem;
+    }
+    .foot-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="../" class="brand">
+        <img src="../assets/logo.png" alt="OmAV Shield Logo" width="32" height="32" />
+        <span>OmAV Community Defense</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#how-to-report">Report a Bug or Threat</a>
+        <a href="#when-to-report">When to Report</a>
+        <a href="#harden-pc">Harden Your PC</a>
+        <a href="../help/">User Guide</a>
+        <a href="../">Back to OmAV Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">🛡️ Community-Driven Endpoint Defense</div>
+      <h1>Help Beat Malware &amp; Hackers — <span class="accent">No Coding Degree Required</span></h1>
+
+      <div class="letter-card">
+        <p>
+          <strong>Malware, phishing, ransomware, data-stealing spyware, identity theft, and predatory scareware</strong> are a constant problem for everyday internet users today.
+        </p>
+        <p>
+          The good news is that there are dedicated, ethical people out there working every day to make the internet a safer, faster, and more honest environment for everyone.
+        </p>
+        <p>
+          Even better: <strong>you can contribute without needing to understand programming, cybersecurity, reverse engineering, or network analysis.</strong>
+        </p>
+        <div class="letter-highlight">
+          Simply by running OmAV on your computer — testing new updates in the real world, keeping your threat definitions synced, and neutralizing suspicious files before they spread — <strong>you are already helping protect the entire community.</strong>
+        </div>
+        <p style="margin-bottom: 1.4rem;">
+          If you'd like to find out how you can help even more (or how to lock down your own PC against modern scams and attacks), check out the step-by-step guides below!
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
+          <a href="#how-to-report" class="btn btn-primary">👇 See How You Can Help More</a>
+          <a href="#harden-pc" class="btn btn-outline">🔒 6 Ways to Harden Your PC Today</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: When to report -->
+    <section id="when-to-report" class="section">
+      <h2 class="section-title">When Should You Report Something to Us?</h2>
+      <p class="section-sub">
+        You never have to be "100% sure" it's a real bug or virus before reaching out. If anything feels off, we want to hear about it:
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <h3>🐛 1. Anything Looks Broken or Out of Place</h3>
+            <p>A button doesn't respond, a window looks cut off on your screen, VPN Shield fails to connect, or an update seems stuck.</p>
+          </div>
+          <a href="https://github.com/critmaths/omav-releases/issues/new?template=bug_report.yml" target="_blank" class="btn btn-outline">Open Bug Form →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>🛡️ 2. False Positive on a Safe Game or App</h3>
+            <p>OmAV flagged or quarantined a game mod, developer tool, or program that you know is 100% legitimate so we can whitelist it.</p>
+          </div>
+          <a href="https://github.com/critmaths/omav-releases/issues/new?template=false_positive.yml" target="_blank" class="btn btn-outline">Report False Positive →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>🚨 3. Suspicious File, Scam, or Feature Idea</h3>
+            <p>You ran into a sketchy download, an unrecognized background process in Firewall Sentry, or have an idea that makes OmAV easier to use.</p>
+          </div>
+          <a href="https://github.com/critmaths/omav-releases/issues/new?template=suspicious_activity.yml" target="_blank" class="btn btn-outline">Report Threat / Idea →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Step-by-Step GitHub Issues Walkthrough -->
+    <section id="how-to-report" class="section">
+      <h2 class="section-title">Step-by-Step: How to Submit a Report on GitHub</h2>
+      <p class="section-sub">
+        Even if you have never used GitHub before, reporting an issue takes less than 2 minutes using our fill-in-the-blanks forms:
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <h3><span class="step-badge">1</span> Open the OmAV Issues Page</h3>
+            <p>
+              Click any of the form buttons above (or go straight to
+              <a href="https://github.com/critmaths/omav-releases/issues/new/choose" target="_blank" style="color:var(--teal); text-decoration:underline;">github.com/critmaths/omav-releases/issues</a>)
+              and pick the form that best matches what you noticed.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3><span class="step-badge">2</span> Sign In (or Create a Free Account)</h3>
+            <p>
+              GitHub asks for a free account so spambots can't flood the tracker. If you don't have one, click <strong>Create an account</strong> — it's free and takes 30 seconds.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3><span class="step-badge">3</span> Fill In What Happened (Plain English!)</h3>
+            <p>
+              Type a short title (like <em>"VPN button didn't connect on Wi-Fi"</em>) and describe what you were doing. You can even paste a screenshot right into the box with <strong>Ctrl + V</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3><span class="step-badge">4</span> Attach Your OmAV Activity Log (Optional)</h3>
+            <p>
+              Inside the OmAV app, click <strong>Logs</strong> in the bottom-left corner (or top right of Security Dashboard) to copy recent event lines, then click the green <strong>Submit new issue</strong> button!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.5rem; text-align: center;">
+        <a href="https://github.com/critmaths/omav-releases/issues/new/choose" target="_blank" class="btn btn-primary">
+          📝 Go to OmAV GitHub Issue Forms
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 3: PC Hardening Guide -->
+    <section id="harden-pc" class="section">
+      <h2 class="section-title">6 Easy Ways to Harden Your Windows PC Today</h2>
+      <p class="section-sub">
+        Antivirus is your last line of defense — combining OmAV with these simple habits stops 99% of modern attacks before they even start:
+      </p>
+
+      <ul class="checklist">
+        <li>
+          <strong>1. Keep Real-Time System Guard Armed on High-Risk Folders</strong>
+          In OmAV <em>Settings → Real-Time Active Defense</em>, keep your <code>Downloads</code>, <code>Desktop</code>, and <code>Temp</code> folders guarded, and click <strong>Add Folder to Guard</strong> for any shared work or game-mod folders you use often.
+        </li>
+        <li>
+          <strong>2. Never Trust "Update Your Browser / Codec / Driver" Popups</strong>
+          Real Windows and browser updates happen inside your system settings — never from a flashing web popup or a compressed <code>.zip</code> / <code>.rar</code> archive with a password.
+        </li>
+        <li>
+          <strong>3. Move Passwords Out of Plaintext Browser Storage Into an Encrypted Vault</strong>
+          Info-stealer malware targets unencrypted browser caches first. Use OmAV's <strong>Zero-Knowledge AES-256-GCM Password Vault</strong> (and turn on 2-Factor Authentication on your email and banking accounts).
+        </li>
+        <li>
+          <strong>4. Check Firewall &amp; Network Sentry for Unfamiliar Background Apps</strong>
+          Open OmAV's <strong>Firewall</strong> tab once a week. Star your normal games and browsers so unfamiliar processes stand out, and click <strong>Block App</strong> on anything suspicious phoning home.
+        </li>
+        <li>
+          <strong>5. Turn On Automatic Threat Intelligence Updates</strong>
+          In OmAV <em>Settings</em> (top-right toggle), keep <strong>Auto-Update</strong> enabled so new ClamAV and Abuse.ch zero-day malware signatures load automatically in the background.
+        </li>
+        <li>
+          <strong>6. Use WireGuard VPN Shield on Public or Hotel Wi-Fi</strong>
+          Whenever you're on airport, café, or shared Wi-Fi, switch on <strong>OmAV VPN Shield</strong> with the <em>Kill Switch</em> and <em>Tracker &amp; Malware DNS Filter</em> enabled so no one on the local network can snoop on your traffic.
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <span>© 2026 Om Softworks • Community-Driven Windows Security</span>
+      <div style="display:flex; gap:1.25rem; flex-wrap:wrap;">
+        <a href="../">OmAV Home</a>
+        <a href="../help/">User Guide</a>
+        <a href="https://github.com/critmaths/omav-releases/issues/new/choose" target="_blank">Report an Issue</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+name: "🚨 Report a Suspicious Threat, Scam, or Feature Idea"
+description: "Share a sketchy file/site you encountered, or suggest an improvement for OmAV."
+title: "[Community Feedback]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: "What would you like to share?"
+      options:
+        - "Suspicious file, phishing link, or behavior I noticed"
+        - "Feature idea or UI improvement for OmAV"
+        - "General feedback"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Details"
+      description: "Describe what you saw or what you'd love to see added to OmAV. (Warning: please do not upload live malicious .exe files directly — paste the filename, hash, or screenshot instead!)"
+      placeholder: "Share the details here..."
+    validations:
+      required: true
