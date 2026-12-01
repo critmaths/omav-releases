@@ -71,7 +71,7 @@
             "name": "How does OmAV protect against malware, ransomware, and trojans?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "OmAV employs a 6-layer defense pipeline: 1) Windows minifilter kernel driver interception, 2) ClamAV signature database and Abuse.ch malware hash feeds, 3) heuristic behavioral anomaly detection, 4) NIST NSRL known-good software whitelisting via CIRCL to eliminate false positives, 5) machine-learning static PE analysis for zero-day threats, and 6) AES-256-GCM encrypted quarantine."
+              "text": "OmAV employs a 6-layer user-mode defense pipeline: 1) low-latency Windows filesystem event interception & WinVerifyTrust Authenticode verification (zero Ring-0 kernel driver BSOD risk), 2) ClamAV signature database and Abuse.ch malware hash feeds, 3) YARA v4.5 & heuristic behavioral anomaly detection, 4) NIST NSRL known-good software whitelisting via CIRCL to eliminate false positives, 5) EMBER-calibrated static PE analysis for unknown threats, and 6) AES-256-GCM encrypted quarantine."
             }
           },
           {
@@ -1230,7 +1230,7 @@
             <span>Can I run OmAV alongside Microsoft Defender?</span>
           </div>
           <div class="faq-answer">
-            Yes, OmAV operates seamlessly alongside Microsoft Windows Defender as a complementary multi-layered defense shield, or as your dedicated primary antimalware engine. It uses non-conflicting Windows filesystem minifilter hooks to inspect binaries before execution without tripping system locks.
+            Yes, OmAV operates seamlessly alongside Microsoft Windows Defender as a complementary multi-layered defense shield, or as your dedicated antimalware &amp; network sentry. Because it runs strictly in safe user-mode using non-conflicting Windows filesystem event hooks (no invasive Ring-0 kernel driver), it inspects files without fighting Defender or risking kernel BSOD crashes.
           </div>
         </div>
 
